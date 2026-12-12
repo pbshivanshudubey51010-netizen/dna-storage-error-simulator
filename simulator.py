@@ -166,3 +166,45 @@ plt.grid(alpha=0.3)
 plt.legend()
 plt.savefig("graph.png", dpi=150)
 plt.show()
+# ---------- Part 2: insertions and deletions ----------
+def add_indels(dna, rate):
+    out = []
+    for ch in dna:
+        r = random.random()
+        if r < rate / 2:
+            continue                      # deletion: letter lost
+        out.append(ch)
+        if r > 1 - rate / 2:
+            out.append(random.choice(BASES))   # insertion: extra letter
+    return "".join(out)
+
+def fix_length(dna, n):
+    return dna[:n] + "A" * max(0, n - len(dna))
+
+INDEL_RATES = [0, 0.005, 0.01, 0.02, 0.05]
+print("--- Insertions and deletions ---")
+indel_results = {}
+for nsym in NSYMS:
+    dna = bytes_to_dna(rs_encode(data, nsym))
+    row = []
+    for rate in INDEL_RATES:
+        ok = 0
+        for _ in range(TRIALS):
+            noisy = fix_length(add_indels(dna, rate), len(dna))
+            if rs_decode(dna_to_bytes(noisy), nsym) == data:
+                ok += 1
+        row.append(100 * ok / TRIALS)
+    indel_results[nsym] = row
+    print(f"RS({nsym}) indel:", [f"{r:.0f}%" for r in row])
+
+plt.figure()
+for nsym in NSYMS:
+    plt.plot([r * 100 for r in INDEL_RATES], indel_results[nsym],
+             marker="o", label=f"RS({nsym})")
+plt.xlabel("Insertion + deletion rate (%)")
+plt.ylabel("Full message recovered (%)")
+plt.title("Insertions and deletions break Reed-Solomon")
+plt.grid(alpha=0.3)
+plt.legend()
+plt.savefig("graph_indel.png", dpi=150)
+plt.show()
