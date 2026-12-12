@@ -30,18 +30,18 @@ Percentage of runs where the full message was recovered:
 
 ![Graph](graph.png)
 
-A second independent run gave results within 5 percentage points of this table.
+Later independent runs gave results within 5 percentage points of this table.
 
 ## Results: insertions and deletions
 
-Reed-Solomon alone cannot handle lost or extra letters, because every letter after the change shifts position. Even at a 0.5% insertion+deletion rate, success dropped to roughly 40%, and at 5% it was 0%.
+Reed-Solomon alone cannot handle lost or extra letters, because every letter after the change shifts position. Even at a 0.5% insertion+deletion rate, success dropped to roughly 40-46%, and at 5% it was 0%.
 
 | Indel rate | RS(10) | RS(20) | RS(30) |
 |---|---|---|---|
 | 0% | 100% | 100% | 100% |
-| 0.5% | 40% | 37% | 42% |
-| 1% | 22% | 16% | 15% |
-| 2% | 4% | 4% | 4% |
+| 0.5% | 46% | 38% | 42% |
+| 1% | 17% | 19% | 21% |
+| 2% | 5% | 4% | 4% |
 | 5% | 0% | 0% | 0% |
 
 ![Indel graph](graph_indel.png)
