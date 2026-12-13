@@ -2,6 +2,13 @@
 
 A small simulator that shows how much Reed-Solomon error correction helps when Hindi text is stored in DNA letters.
 
+## Simple explanation (in plain words)
+- DNA में data रखने का मतलब है: फ़ाइल को A, C, G, T अक्षरों में बदलकर DNA में लिखना।
+- DNA पढ़ते या लिखते समय कुछ अक्षर गलत हो सकते हैं।
+- इसलिए data में थोड़े अतिरिक्त "check bytes" जोड़े जाते हैं। इनसे गलतियाँ पकड़कर सुधारी जा सकती हैं।
+- मैंने computer में यह टेस्ट किया: कितनी गलतियों तक संदेश सही वापस मिलता है?
+- नतीजा: अक्षर बदलने (substitution) वाली गलतियाँ सुधर जाती हैं, पर अक्षर गायब होने या बढ़ जाने (insertion/deletion) वाली गलतियाँ इस तरीके से नहीं सुधरतीं।
+
 ## Problem
 Errors can happen when DNA is written and read. Without protection, even one wrong letter can corrupt the stored message.
 
@@ -46,7 +53,7 @@ Reed-Solomon alone cannot handle lost or extra letters, because every letter aft
 
 ![Indel graph](graph_indel.png)
 
-Adding more check bytes barely helped here, unlike with substitutions. Real DNA storage systems avoid this by splitting data into short indexed pieces.
+Adding more check bytes barely helped here, unlike with substitutions. Real DNA storage systems can use short indexed pieces, sequence alignment and special error-correction methods to handle this.
 
 ## What I learned
 - Up to 2% substitution error, RS(20) recovered the full message in all 300 runs. This is an observed result, not a guarantee.
@@ -56,8 +63,11 @@ Adding more check bytes barely helped here, unlike with substitutions. Real DNA 
 - Insertions and deletions are much more damaging than substitutions, and more check bytes do not fix them.
 
 ## Limitations
+- This is only a computer simulation. No real DNA was made, stored or sequenced.
 - Each selected letter is replaced by a random choice from A, C, G, T, so about 1 in 4 replacements keeps the same letter. The effective substitution rate is about 75% of the listed rate.
+- Error rates apply to single DNA letters. One byte has 4 letters, so the share of damaged bytes is higher than the letter error rate.
 - Insertions and deletions are decoded without any index or alignment method, so this shows the weakness of plain Reed-Solomon, not of a full DNA storage design.
+- For insertions and deletions, the simulator pads the sequence with A or trims it back to the original length before decoding. This is a simple artificial step, not a real alignment method.
 - Error rates are assumed, not measured from real sequencing.
 - Only one short message was tested. Results may differ for large archives.
 - Random noise causes 1-5% variation between runs.
